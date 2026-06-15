@@ -23,6 +23,9 @@ class Model(nn.Module):
         else:
             self.Linear = nn.Linear(self.seq_len, self.pred_len)
 
+    def forecast_horizon(self) -> int:
+        return int(self.pred_len)
+
     def forward(self, x):
         # x: [Batch, Input length, Channel]
         if self.individual:
