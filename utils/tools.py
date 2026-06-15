@@ -55,6 +55,9 @@ class EarlyStopping:
             self.save_checkpoint(val_loss, model, path)
             self.counter = 0
 
+    def remaining_patience(self):
+        return max(0, self.patience - self.counter)
+
     def save_checkpoint(self, val_loss, model, path):
         if self.verbose:
             print(f'Validation loss decreased ({self.val_loss_min:.6f} --> {val_loss:.6f}).  Saving model ...')
